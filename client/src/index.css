@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&family=Outfit:wght@100..900&family=Tiro+Devanagari+Hindi&display=swap');
+
+@theme {
+  --color-saffron: #FF6B00;
+  --color-gold: #FFD700;
+  --color-agedpaper: #F5F0E8;
+  --color-darkbg: #0A0A0A;
+
+  --font-hindi: "Hind", "Tiro Devanagari Hindi", sans-serif;
+  --font-display: "Outfit", "Inter", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-darkbg text-white font-display overflow-x-hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-hindi tracking-tight;
+}
+
+.government-form {
+  background-color: #F5F0E8;
+  color: #1a1a1a;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  position: relative;
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+  background-size: 100% 24px;
+}
+
+.government-form::before {
+  content: "REVIEWED";
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  font-size: 5rem;
+  font-weight: 900;
+  color: rgba(255, 0, 0, 0.05);
+  border: 10px solid rgba(255, 0, 0, 0.05);
+  padding: 0.5rem 2rem;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+}
+
+.btn-primary {
+  @apply bg-saffron text-white font-bold py-4 px-8 rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_rgba(255,107,0,0.4)] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.input-field {
+  @apply bg-white/5 border border-white/10 rounded-xl p-4 focus:outline-none focus:border-saffron transition-colors text-white resize-none;
+}
+
+/* Animations */
+@keyframes head-bob {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes spectacle-glint {
+  0% { fill: #fff; opacity: 0.2; }
+  50% { fill: #FFD700; opacity: 0.6; }
+  100% { fill: #fff; opacity: 0.2; }
+}
+
+.animate-head {
+  animation: head-bob 3s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.glint {
+  animation: spectacle-glint 2s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-darkbg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-saffron/50 transition-colors;
+}
