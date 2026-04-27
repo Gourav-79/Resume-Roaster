@@ -1,4 +1,5 @@
 import React from 'react';
+import { Sparkles } from 'lucide-react';
 import CategoryRow from './CategoryRow';
 
 const RoastCard = ({ roastData, cardRef }) => {
@@ -34,6 +35,17 @@ const RoastCard = ({ roastData, cardRef }) => {
         </p>
         <p className="font-bold text-red-700">"{roastData.score_comment}"</p>
       </div>
+
+      {roastData.genuine_praise && (
+        <div className="mb-8 bg-green-50/30 p-4 border-l-4 border-green-600 rounded-r-lg">
+          <h3 className="text-xs font-black uppercase mb-1 text-green-800 flex items-center gap-2">
+            <Sparkles className="w-3 h-3" /> The Silver Lining (Secretly Impressed)
+          </h3>
+          <p className="text-sm font-medium italic text-green-900 leading-relaxed">
+            "{roastData.genuine_praise}"
+          </p>
+        </div>
+      )}
 
       <div className="mb-8">
         <h3 className="text-lg font-black uppercase mb-2 border-b border-black">Detailed Breakdown</h3>

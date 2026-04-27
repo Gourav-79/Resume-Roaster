@@ -22,7 +22,7 @@ const Results = ({ roastData, onReset, persona }) => {
           {getPersonaHeader()}
         </h2>
         <p className="text-white/60 font-hindi text-xl">
-          {persona === 'genz' ? 'No cap, this is tough.' : "Don't cry, beta. It's for your own good."}
+          {persona === 'genz' ? 'No cap, it’s cooked... but there’s potential fr.' : "Main character energy with side character efforts, beta."}
         </p>
       </div>
 
